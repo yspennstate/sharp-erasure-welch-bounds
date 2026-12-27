@@ -1,0 +1,3 @@
+MANOVA sixth moment = diagonal chaos terms, largest error: 2.7755575615628914e-17
+decomposition against the sum over all subsets, largest error: 1.033895191682177e-15
+excess minus the claimed lower bound, smallest value: 2.2521031769443084e-06

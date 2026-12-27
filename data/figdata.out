@@ -1,0 +1,32 @@
+identity and chaos parts agree with all subsets for both frames of 16 vectors
+order 2 largest excess over MANOVA of the real frame of 16 vectors: 2.3592239273284576e-16
+order 3 largest excess over MANOVA of the real frame of 16 vectors: 1.214306433183765e-17
+order 4 largest excess over MANOVA of the real frame of 16 vectors: 0.0006103515625
+order 5 largest excess over MANOVA of the real frame of 16 vectors: 0.0003229980468749988
+order 6 largest excess over MANOVA of the real frame of 16 vectors: 0.00035897527217865124
+phReal phases (degrees): [0.0, 180.0] shares: [0.5714, 0.4286]
+phCplx phases (degrees): [0.0, 90.0, 180.0, 270.0] shares: [0.3429, 0.2286, 0.2, 0.2286]
+phSkew phases (degrees): [90.0, 270.0] shares: [0.5, 0.5]
+phSic phases (degrees): [60.0, 180.0, 300.0] shares: [0.4286, 0.1429, 0.4286]
+9 vectors in C^3, 3000 random tight frames: smallest relative gap 0.030458850618911508 median 0.10156108525382698
+descent 4 vectors in C^2 seed 0 steps 28 final relative gap -4.282288809268461e-16
+descent 4 vectors in C^2 seed 1 steps 29 final relative gap -9.992007221626409e-16
+descent 4 vectors in C^2 seed 2 steps 30 final relative gap -8.564577618536922e-16
+descent 4 vectors in C^2 seed 3 steps 30 final relative gap -7.137148015447435e-16
+descent 9 vectors in C^3 seed 0 steps 1501 final relative gap 4.4830319389842875e-10
+descent 9 vectors in C^3 seed 1 steps 1501 final relative gap 1.1281064911648258e-09
+descent 9 vectors in C^3 seed 2 steps 1501 final relative gap 1.275798089246628e-09
+descent 9 vectors in C^3 seed 3 steps 1501 final relative gap 1.2328787622913143e-09
+descent 8 vectors in C^4 seed 0 steps 45 final relative gap -6.400109200780314e-16
+descent 8 vectors in C^4 seed 1 steps 43 final relative gap -8.000136500975393e-16
+descent 8 vectors in C^4 seed 2 steps 42 final relative gap -6.400109200780314e-16
+descent 8 vectors in C^4 seed 3 steps 43 final relative gap -6.400109200780314e-16
+Paley frames attain the complex bound (q = 3 mod 4) and the real bound (q = 1 mod 4) for q < 100
+spReal eigenvalues of the Hadamard square times n: [6.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+spCplx eigenvalues of the Hadamard square times n: [4.0, 4.0, 4.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0]
+spSkew eigenvalues of the Hadamard square times n: [2.2857, 2.2857, 2.2857, 2.2857, 2.2857, 2.2857, 2.2857, 0.0]
+spSic eigenvalues of the Hadamard square times n: [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 0.0, -0.0, -0.0]
+repReal representation numbers: [6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] sum of squares 96 sum of cubes 336
+repCplx representation numbers: [4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0] sum of squares 96 sum of cubes 288
+gamma > 1/2: 7 vectors in C^4 final gaps to the complement frame: ['-6.159e-16', '-7.390e-16', '-8.622e-16', '-6.159e-16', '-1.109e-15', '-8.622e-16']
+gamma > 1/2: 9 vectors in C^6 final gaps to the complement frame: ['5.874e-10', '5.948e-10', '4.366e-10', '6.048e-10', '5.610e-10', '7.244e-10']

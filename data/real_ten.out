@@ -1,0 +1,14 @@
+cyclic square: R^2 = 25 I, N(K5) = -218400
+other square: R^2 = 25 I, N(K5) = -279840
+set partitions of 10 with quotient K5: 22
+r=1 cyclic 65 other 65 (mod 251), difference 0 as predicted
+r=2 cyclic 111 other 111 (mod 251), difference 0 as predicted
+r=3 cyclic 172 other 172 (mod 251), difference 0 as predicted
+r=4 cyclic 71 other 71 (mod 251), difference 0 as predicted
+r=5 cyclic 34 other 34 (mod 251), difference 0 as predicted
+r=6 cyclic 96 other 96 (mod 251), difference 0 as predicted
+r=7 cyclic 77 other 77 (mod 251), difference 0 as predicted
+r=8 cyclic 222 other 222 (mod 251), difference 0 as predicted
+r=9 cyclic 89 other 89 (mod 251), difference 0 as predicted
+r=10 cyclic 22 other 208 (mod 251), difference 65 as predicted
+difference of (1/13) E tr Y^10 at p = 1/2: 1.015385e-08

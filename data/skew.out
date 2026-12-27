@@ -1,0 +1,13 @@
+skew q=3 n=4 d=2 p=0.10 value 0.00420750000000 difference from bound 0.0e+00
+skew q=3 n=4 d=2 p=0.35 value 0.00712734592014 difference from bound 2.6e-18
+skew q=3 n=4 d=2 p=0.50 value 0.00607638888889 difference from bound 1.7e-18
+skew q=3 n=4 d=2 p=0.90 value 0.00420750000000 difference from bound 0.0e+00
+skew q=7 n=8 d=4 p=0.10 value 0.00369936734694 difference from bound -8.7e-19
+skew q=7 n=8 d=4 p=0.35 value 0.00620430078125 difference from bound 1.7e-18
+skew q=7 n=8 d=4 p=0.50 value 0.00542091836735 difference from bound -1.7e-18
+skew q=7 n=8 d=4 p=0.90 value 0.00369936734694 difference from bound -8.7e-19
+skew q=11 n=12 d=6 p=0.10 value 0.00356225206612 difference from bound 5.2e-18
+skew q=11 n=12 d=6 p=0.35 value 0.00594512671100 difference from bound -5.2e-18
+skew q=11 n=12 d=6 p=0.50 value 0.00522985537190 difference from bound -5.2e-18
+skew q=11 n=12 d=6 p=0.90 value 0.00356225206612 difference from bound 8.7e-19
+real monotonicity fails: d = 2 n from 4 to 4 count 1

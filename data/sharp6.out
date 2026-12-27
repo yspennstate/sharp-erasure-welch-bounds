@@ -1,0 +1,26 @@
+SIC d=2 p=0.10 value 0.00420750000000 bound 0.00420750000000 difference -1.7e-18
+SIC d=2 p=0.35 value 0.00712734592014 bound 0.00712734592014 difference 0.0e+00
+SIC d=2 p=0.50 value 0.00607638888889 bound 0.00607638888889 difference -8.7e-19
+SIC d=2 p=0.90 value 0.00420750000000 bound 0.00420750000000 difference -1.7e-18
+SIC d=3 p=0.10 value 0.00087449537037 bound 0.00087449537037 difference -1.2e-18
+SIC d=3 p=0.35 value 0.00236729826550 bound 0.00236729826550 difference -4.3e-18
+SIC d=3 p=0.50 value 0.00240322788066 bound 0.00240322788066 difference -7.4e-18
+SIC d=3 p=0.90 value 0.00087449537037 bound 0.00087449537037 difference -1.3e-18
+n=4 d=2 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+n=5 d=2 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+n=6 d=2 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+n=8 d=2 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+n=6 d=3 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+n=7 d=3 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+n=9 d=3 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+n=12 d=3 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+n=8 d=4 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+n=11 d=4 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+n=16 d=4 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+n=10 d=5 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+n=13 d=6 smallest relative gap so far: complex 8.123e-05 real 8.857e-03
+icosahedron p=0.10 difference from the real bound 4.3e-19, amount above the complex bound 7.290e-06
+icosahedron p=0.35 difference from the real bound 8.7e-19, amount above the complex bound 1.177e-04
+icosahedron p=0.50 difference from the real bound 8.7e-19, amount above the complex bound 1.563e-04
+icosahedron p=0.90 difference from the real bound 0.0e+00, amount above the complex bound 7.290e-06
+smallest derivative divided by gamma: complex 0.3333 real -0.3333

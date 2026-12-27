@@ -1,0 +1,7 @@
+MANOVA sixth moment = diagonal chaos terms, largest error: 2.7755575615628914e-17
+decomposition against the sum over all subsets, largest error: 1.033895191682177e-15
+excess minus the claimed lower bound, smallest value: 2.2521031769443084e-06
+exact MANOVA identity, points that fail (81 points, degrees at most 6): 0
+C6 excess minus bound, smallest: 0.0
+R5 identity, largest error: 1.8841997189919524e-14
+R6 excess minus bound, smallest: 0.0

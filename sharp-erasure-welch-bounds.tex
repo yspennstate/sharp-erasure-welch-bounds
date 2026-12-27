@@ -1,0 +1,597 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,booktabs,pgfplots,tikz}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta}
+\usepackage{needspace,array,longtable,placeins,float}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{hidelinks,pdftitle={Sharp erasure Welch bounds of orders five and six},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{exa}[thm]{Example}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\emergencystretch=1em
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\input{figdata.tex}
+\pgfplotsset{every axis/.append style={width=0.82\textwidth,height=0.46\textwidth,
+ tick label style={font=\footnotesize},label style={font=\small},legend style={font=\footnotesize,draw=none,fill=white}}}
+\pagestyle{plain}
+\raggedbottom
+\ifdefined\pdflinkmargin\pdflinkmargin=0pt\relax\fi
+\begin{document}
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title{Sharp erasure Welch bounds of orders f{\kern0pt}ive and six}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\begin{abstract}
+Keep each vector of a unit norm frame independently with probability $p$. Haikin, Zamir and Gavish bounded the moments of orders two to four of the frame operator of the kept vectors from below, with equality at equiangular tight frames. For unit norm tight frames we give exact formulas for the moments of orders five and six. It follows that the fifth moment is smallest exactly at the equiangular tight frames, when such frames exist. When the number of vectors is at least twice the dimension we find the sharp lower bound of order six: equality holds exactly for the equiangular tight frames whose squared vectors $v\otimes v$ are a tight frame for their span. Symmetric informationally complete frames do this, and so do the frames of skew conference matrices, which gives infinitely many sizes. Not every equiangular tight frame does: two of them with $16$ vectors in $\C^6$ have different sixth moments, so these moments are not determined by the size of the frame. Among real equiangular tight frames of one size the moments of all orders up to nine agree, while those of order ten can differ.
+\end{abstract}
+\subjclass[2020]{Primary 42C15; Secondary 15A45, 60B20, 05B20, 81P15}
+\keywords{Tight frames, equiangular lines, Welch bound, random subframes, SIC-POVM, conference matrices}
+\date{26 December 2026}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\phantomsection\label{n:v}Let $v_1,\dots,v_n$ be unit vectors in $\C^d$ which form a tight frame, $\sum_kv_kv_k^*=\frac nd I$, and put $\gamma=d/n$. \phantomsection\label{n:p}Fix $p\in(0,1)$, let $\xi_1,\dots,\xi_n$ be independent with $\mathbb P(\xi_k=1)=p$ and $\mathbb P(\xi_k=0)=1-p$, and let
+\[
+Y=\gamma\sum_{k=1}^n\xi_kv_kv_k^* .
+\]
+We study the moments $\frac1d\E\tr Y^r$ of each order $r$. They measure how much of a frame survives when each vector is erased with probability $1-p$, a question that comes up when frames are used to send or to code analogue data \cite{HGMZ21}. For $r=1$ the moment is $p$. The case $r=2$ with $p=1$ is the bound of Welch \cite{Wel74}. Haikin, Zamir and Gavish \cite{HZG18} proved that for $r=2,3,4$ and every unit norm frame the moment is at least its value at an equiangular tight frame of the same size, with equality for tight frames when $r=2,3$ and for equiangular tight frames when $r=4$. They call this the erasure Welch bound. The bound for larger $r$ was left open; see also \cite[Chapter~10]{HGMZ21}. For equiangular tight frames of growing size the moments of every order are known to approach those of the MANOVA (multivariate analysis of variance) law \cite{Hai18,HZ21}, and for Paley frames so is the whole spectrum \cite{MMP21}. The survey \cite[\S11.2, question~6]{HGMZ21} asks whether the $r$-th moment of a finite frame is the same for all equiangular tight frames of one size.
+
+We answer these questions for $r=5$ and $r=6$ among tight frames. In particular the moments of orders up to five are the same for all equiangular tight frames of one size, and the sixth is not.
+
+\phantomsection\label{n:a}Put $a=p(1-p)$, $b=1-2p$ and $s=p(1-\gamma)+\gamma(1-p)$. \phantomsection\label{n:mu}Let $\mu_r$ be the $r$-th moment about $p$ of the MANOVA law with parameters $p$ and $\gamma$, that is, of the limit of $\frac1d\E\tr(Y-p)^r$ for random Fourier frames \cite{Far11}; explicitly
+\begin{gather*}
+\mu_2=a\gamma,\qquad\mu_3=ab\gamma^2,\qquad\mu_4=a\gamma^2\bigl(\gamma(1-5a)+2a\bigr),\\
+\mu_5=ab\gamma^3\bigl((1-2a)\gamma+5a(1-\gamma)\bigr),\\
+\mu_6=a^2b^2\gamma^4+a\gamma\bigl(a\gamma(2-\gamma)+b^2\gamma^2\bigr)^2+4a^2b^2\gamma^4(1-\gamma)+a^3\gamma^3(1-\gamma)^2 .
+\end{gather*}
+Put $\mu_0=1$, $\mu_1=0$ and $M_r=\sum_j\binom rjp^{r-j}\mu_j$, the moments of the same law about $0$.
+
+\phantomsection\label{n:P}The frame enters through the matrix $P$ with entries $P_{kl}=\gamma\,v_k^*v_l$. It is the orthogonal projection of rank $d$ with all diagonal entries $\gamma$. \phantomsection\label{n:E}Let
+\[
+E=\sum_{k\ne l}\abs{P_{kl}}^4,\qquad S=\sum_{k\ne l}\abs{P_{kl}}^6,\qquad H=\bigl(\abs{P_{kl}}^2\bigr)_{k,l},\qquad Q=\bigl(P_{kl}^2\bigr)_{k,l},
+\]
+and $E_*=n\gamma^2(1-\gamma)^2/(n-1)$. By the Cauchy--Schwarz inequality $E\ge E_*$, with equality exactly when the frame is equiangular.
+
+\begin{thm}\label{thm:id}
+For every unit norm tight frame and every $p$,
+\begin{align}
+\tfrac1d\E\tr(Y-p)^4&=\mu_4+a^2E/d,\label{eq:four}\\
+\tfrac1d\E\tr(Y-p)^5&=\mu_5+5a^2b\gamma E/d,\label{eq:five}\\
+\tfrac1d\E\tr(Y-p)^6&=\mu_6+\frac{a^2}d\Bigl[\gamma(6a-18a\gamma+15b^2\gamma)E\label{eq:six}\\
+&\hskip6em{}+a\bigl(3\tr H^3+\tr Q^3-4n\gamma^6\bigr)+b^2S\Bigr].\notag
+\end{align}
+\end{thm}
+
+Formula \eqref{eq:four} is equivalent to the bound of order four in \cite{HZG18}. From \eqref{eq:four} and \eqref{eq:five} one gets $\frac1d\E\tr Y^5=M_5+5a^2sE/d$, and $s>0$. Hence:
+
+\begin{cor}\label{cor:five}
+For every unit norm tight frame, $\frac1d\E\tr Y^5\ge M_5+5a^2sE_*/d$, with equality exactly for the equiangular tight frames.
+\end{cor}
+
+For\phantomsection\label{n:Phi} the sixth moment put
+\begin{align*}
+\Phi(x)={}&\gamma(6a-18a\gamma+15b^2\gamma)\,x+\frac{b^2x^{3/2}}{\sqrt{n(n-1)}}\\
+&{}+a\Bigl(3\gamma^3+\frac{3(d\gamma^3+x-\gamma^2)^2}{\gamma(d-1)}+\frac{(d\gamma^3+x)^2}{d\gamma}-4n\gamma^6\Bigr).
+\end{align*}
+
+\begin{thm}\label{thm:sharp}
+Let $d\ge2$ and $n\ge2d$. For every unit norm tight frame of $n$ vectors in $\C^d$ and every $p$,
+\begin{equation}\label{eq:sharp}
+\tfrac1d\E\tr(Y-p)^6\ge\mu_6+a^2\Phi(E_*)/d .
+\end{equation}
+Equality holds exactly when the frame is equiangular and all nonzero eigenvalues of $Q$ are equal. When such frames exist, they are exactly the tight frames which make $\frac1d\E\tr Y^6$ smallest.
+\end{thm}
+
+In words: as far as the sixth moment can tell, the best frames are those in which both the vectors and their squares $v_k\otimes v_k$ are spread as evenly as possible, when such frames exist.
+The condition on $Q$ says that the vectors $v_k\otimes v_k$ are a tight frame for their span, because $Q_{kl}=\gamma^2(v_k\otimes v_k)^*(v_l\otimes v_l)$.
+
+\begin{thm}\label{thm:attain}
+Equality holds in \eqref{eq:sharp} for
+\begin{enumerate}
+\item every symmetric informationally complete frame, that is, every equiangular tight frame with $n=d^2$;
+\item the frames of skew conference matrices, with $n=2d$. Such frames exist whenever $n=q+1$ with $q\equiv3\pmod4$ a prime power.
+\end{enumerate}
+\end{thm}
+
+So the erasure Welch bound of order six is sharp, and is attained by equiangular tight frames, for infinitely many sizes. It cannot be attained by all of them.
+
+\begin{exa}
+The four vertices of a regular tetrahedron on the Bloch sphere give a symmetric informationally complete frame with $d=2$, $n=4$ and $\abs{v_k^*v_l}^2=\frac13$. Take $p=\frac12$ and list the eigenvalues of $Y-\frac12$ over the $16$ subsets. They are $\mp\frac12$, twice each, for the empty and the full set; $0$ and $\mp\frac12$ for the sets of one and of three vectors; and $\pm\frac1{2\sqrt3}$ for the six sets of two. Hence
+\[
+\tfrac1d\E\tr\bigl(Y-\tfrac12\bigr)^6=\frac1{32}\Bigl(\frac{12}{64}+\frac{12}{1728}\Bigr)=\frac7{1152}.
+\]
+On the other side $\mu_6=\frac5{1024}$ and $a^2\Phi(E_*)/d=\frac{11}{9216}$, with sum $\frac7{1152}$.
+\end{exa}
+
+\begin{thm}\label{thm:two}
+There are two equiangular tight frames of $16$ vectors in $\C^6$, one real and one not, whose sixth moments differ for every $p$. At $p=\frac12$ the values of $\frac1d\E\tr(Y-\frac12)^6$ are $373/131072$ and $369/131072$. Consequently no lower bound for the sixth moment which depends on $n$, $d$ and $p$ alone is attained by every equiangular tight frame.
+\end{thm}
+
+Real frames behave differently, and Section~\ref{sec:real} shows that among them equiangularity is all that is needed. For them the moments of every order up to nine are the same for all equiangular tight frames of one size, but the tenth moment need not be (Theorem~\ref{thm:ten}).
+
+In the units of \cite{HGMZ21}, where $G$ is the Gram matrix of the kept vectors and $m_r=\frac1n\E\tr G^r$, one has $m_r=\gamma^{1-r}\,\frac1d\E\tr Y^r$, so each statement above is a statement on $m_r$.
+
+\subsection*{The method} Write the moment through $P$ and the centred indicators $\eta_k=\xi_k-p$. For orders four and five only a few index patterns have a nonzero mean. For order six we write $\tr(P\,{\rm diag}(\eta))^6$ as the squared Frobenius norm of a matrix of degree three in the $\eta_k$ and expand that matrix in the orthogonal products $\prod_{k\in S}\eta_k$ with $\abs S\le3$. Each coefficient can be computed. What depends on the frame turns out to be $E$, $S$ and the traces of the cubes of the two entrywise products $H=P\circ\bar P$ and $Q=P\circ P$. Both are positive semidefinite, and the Cauchy--Schwarz inequality for their eigenvalues gives the sharp bound.
+
+\medskip\noindent Section~\ref{sec:low} proves \eqref{eq:four} and \eqref{eq:five}, Section~\ref{sec:six} proves \eqref{eq:six}, Section~\ref{sec:bound} proves Theorem~\ref{thm:sharp}, Section~\ref{sec:attain} the other two theorems, Section~\ref{sec:real} treats real frames, Section~\ref{sec:num} reports computations and Section~\ref{sec:open} lists open problems. A table of notation closes the paper.
+
+\section{Orders four and five}\label{sec:low}
+\phantomsection\label{n:D}Let $V$ be the $d\times n$ matrix with columns $\sqrt\gamma\,v_k$. Then $VV^*=I$, $V^*V=P$ and $Y=V\,{\rm diag}(\xi)V^*$. So $Y-pI=VDV^*$ with $D={\rm diag}(\eta_1,\dots,\eta_n)$, and
+\begin{equation}\label{eq:red}
+\tr(Y-p)^r=\tr(PD)^r .
+\end{equation}
+We have $\E\eta_k=0$ and $\E\eta_k^j=c_j$ with
+\[
+c_2=a,\quad c_3=ab,\quad c_4=a(1-3a),\quad c_5=ab(1-2a),
+\]
+and $\eta_k^2=b\eta_k+a$. Since $P^2=P$,
+\begin{equation}\label{eq:row}
+\sum_{l}\abs{P_{kl}}^2=\gamma,\qquad\text{so}\qquad\sum_{k\ne l}\abs{P_{kl}}^2=n\gamma(1-\gamma).
+\end{equation}
+In the expansion of $\E\tr(PD)^r$ over indices $k_1,\dots,k_r$ only those patterns survive in which every index occurs at least twice.
+
+For $r=4$ either all four indices agree, which gives $c_4n\gamma^4$, or two distinct indices $i,k$ occur twice each. Of the six cyclic words, four have equal letters next to each other, with value $\gamma^2\abs{P_{ik}}^2$, and two alternate, with value $\abs{P_{ik}}^4$. Summing over unordered pairs and using \eqref{eq:row},
+\[
+\E\tr(PD)^4=c_4n\gamma^4+a^2\bigl(2n\gamma^3(1-\gamma)+E\bigr).
+\]
+Division by $d=n\gamma$ gives \eqref{eq:four}.
+
+For $r=5$ the patterns are one index five times, which gives $c_5n\gamma^5$, or an index $i$ three times and an index $k$ twice. In five of the ten words the two letters $k$ are neighbours, with value $\gamma^3\abs{P_{ik}}^2$, and in the other five they are not, with value $\gamma\abs{P_{ik}}^4$. Hence
+\[
+\E\tr(PD)^5=c_5n\gamma^5+5c_3c_2\bigl(n\gamma^4(1-\gamma)+\gamma E\bigr),
+\]
+which is \eqref{eq:five}. The terms without $E$ are $\mu_4$ and $\mu_5$. \qed
+
+\section{Order six}\label{sec:six}
+\phantomsection\label{n:u}Put $u_k=Pe_k$, where $e_k$ is the standard basis of $\C^n$, so that $u_i^*u_j=P_{ij}$, and let $U_k=u_ku_k^*$. Let $M=PDP=\sum_k\eta_kU_k$. By \eqref{eq:red} and $P^2=P$, $\tr(PD)^6=\tr M^6=\nrm{M^3}^2$, the squared Frobenius norm, and
+\[
+M^3=\sum_{i,j,k}\eta_i\eta_j\eta_k\,T_{ijk},\qquad T_{ijk}=P_{ij}P_{jk}\,u_iu_k^*.
+\]
+\phantomsection\label{n:C}Reducing powers with $\eta_k^2=b\eta_k+a$ we write $M^3=\sum_{\abs S\le3}\eta_SC_S$, where $\eta_S=\prod_{k\in S}\eta_k$ and $S$ runs over sets of indices. The $\eta_S$ are orthogonal and $\E\eta_S^2=a^{\abs S}$, so
+\begin{equation}\label{eq:chaos}
+\E\tr(PD)^6=\sum_Sa^{\abs S}\nrm{C_S}^2 .
+\end{equation}
+Figure~\ref{fig:chaos} shows which index triples feed which coefficient.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners,align=center,font=\footnotesize,inner sep=4pt},
+ a/.style={-{Stealth[length=5pt]},semithick}]
+\node[box] (t1) at (0,3) {$i=j=k$\\ $\eta_l^3=(a+b^2)\eta_l+ab$};
+\node[box] (t2) at (4.6,3) {exactly two equal\\ $\eta_i^2\eta_l=b\,\eta_i\eta_l+a\,\eta_l$};
+\node[box] (t3) at (9.2,3) {$i,j,k$ distinct\\ $\eta_i\eta_j\eta_k$};
+\node[box] (s0) at (0,0) {$C_\emptyset$\\ weight $1$};
+\node[box] (s1) at (3.1,0) {$C_{\{l\}}$\\ weight $a$};
+\node[box] (s2) at (6.2,0) {$C_{\{k,l\}}$\\ weight $a^2$};
+\node[box] (s3) at (9.2,0) {$C_{\{i,j,k\}}$\\ weight $a^3$};
+\draw[a] (t1) -- (s0);
+\draw[a] (t1) -- (s1);
+\draw[a] (t2) -- (s1);
+\draw[a] (t2) -- (s2);
+\draw[a] (t3) -- (s3);
+\end{tikzpicture}
+\caption{The terms $\eta_i\eta_j\eta_k$ of $M^3$ after reduction with $\eta^2=b\eta+a$, and the weight of each coefficient in \eqref{eq:chaos}.}
+\label{fig:chaos}
+\end{figure}
+
+We now compute the four kinds of coefficient.
+
+\smallskip\noindent\emph{The empty set.} Only $i=j=k$ contributes a constant, and $T_{kkk}=\gamma^2U_k$. Since $\sum_kU_k=P$, $C_\emptyset=ab\gamma^2P$ and $\nrm{C_\emptyset}^2=a^2b^2\gamma^4d=a^2b^2\gamma^5n$.
+
+\subsection*{One index} \phantomsection\label{n:B}Put $B_l=\sum_i\abs{P_{il}}^2U_i$, $\varepsilon_l=\sum_{i\ne l}\abs{P_{il}}^4$ and $t_l=\sum\abs{P_{il}P_{ij}P_{jl}}^2$, the last sum over ordered pairs of distinct $i,j$ both different from $l$. The terms with $i=j=k=l$ give $(a+b^2)\gamma^2U_l$, and those with two equal indices $i\ne l$ and third index $l$ give $a\sum_{i\ne l}(T_{iil}+T_{lii}+T_{ili})$. Because $\sum_iu_iP_{il}=P^2e_l=u_l$,
+\[
+\sum_{i\ne l}T_{iil}=\gamma(1-\gamma)U_l=\sum_{i\ne l}T_{lii},\qquad\sum_{i\ne l}T_{ili}=B_l-\gamma^2U_l .
+\]
+Hence $C_{\{l\}}=aB_l+cU_l$ with $c=2a\gamma(1-\gamma)+b^2\gamma^2$. Now $u_l^*B_lu_l=\gamma^4+\varepsilon_l$, and, separating in $\nrm{B_l}^2=\sum_{i,j}\abs{P_{il}}^2\abs{P_{jl}}^2\abs{P_{ij}}^2$ the terms in which two of $i,j,l$ agree, $\nrm{B_l}^2=\gamma^6+3\gamma^2\varepsilon_l+t_l$. With $\nrm{U_l}^2=\gamma^2$ and $w=c+a\gamma^2=a\gamma(2-\gamma)+b^2\gamma^2$ this gives
+\[
+\nrm{C_{\{l\}}}^2=\gamma^2w^2+a(2w+a\gamma^2)\varepsilon_l+a^2t_l .
+\]
+
+\subsection*{Two indices} Let $x=P_{kl}$. The coefficient of $\eta_k\eta_l$ is $b$ times the sum of $T_{iim}+T_{mii}+T_{imi}$ over $(i,m)=(k,l)$ and $(l,k)$, which is
+\[
+C_{\{k,l\}}=b\bigl(2\gamma(x\,u_ku_l^*+\bar x\,u_lu_k^*)+\abs x^2(U_k+U_l)\bigr)=b\,WRW^*
+\]
+with $W=(u_k,u_l)$ and $R=\left(\begin{smallmatrix}\abs x^2&2\gamma x\\2\gamma\bar x&\abs x^2\end{smallmatrix}\right)$. As $W^*W=\left(\begin{smallmatrix}\gamma&x\\\bar x&\gamma\end{smallmatrix}\right)=:F$, we have $\nrm{WRW^*}^2=\tr(RFRF)$, and multiplying out,
+\[
+\nrm{C_{\{k,l\}}}^2=b^2\bigl(8\gamma^4\abs x^2+26\gamma^2\abs x^4+2\abs x^6\bigr).
+\]
+
+\subsection*{Three indices} Let $W=(u_i,u_j,u_k)$, let $X$ be the $3\times3$ matrix formed by the off-diagonal entries of $P$ on $\{i,j,k\}$, and let $R$ be the off-diagonal part of $X^2$. The coefficient of $u_\alpha u_\beta^*$ in $C_{\{i,j,k\}}$ is $P_{\alpha\delta}P_{\delta\beta}$ with $\delta$ the third index, so $C_{\{i,j,k\}}=WRW^*$, and $W^*W=\gamma I+X$. Therefore
+\[
+\nrm{C_{\{i,j,k\}}}^2=\gamma^2\tr R^2+2\gamma\tr(R^2X)+\tr(RXRX).
+\]
+\phantomsection\label{n:z}Let $z=P_{ij}P_{jk}P_{ki}$, let $q$ be the sum of the three products of two of the numbers $\abs{P_{ij}}^2,\abs{P_{jk}}^2,\abs{P_{ki}}^2$, and $q_1$ the sum of the three. A direct computation gives $\tr R^2=2q$, $\tr(R^2X)=2q_1{\rm Re}\,z$ and $\tr(RXRX)=12({\rm Re}\,z)^2+6\abs z^2$, so that
+\begin{equation}\label{eq:tri}
+\nrm{C_{\{i,j,k\}}}^2=2\gamma^2q+4\gamma q_1{\rm Re}\,z+12({\rm Re}\,z)^2+6\abs z^2 .
+\end{equation}
+
+\subsection*{The sum} We add up \eqref{eq:chaos}. By \eqref{eq:row}, $\sum_{k<l}\abs{P_{kl}}^2=n\gamma(1-\gamma)/2$, while $\sum_{k<l}\abs{P_{kl}}^4=E/2$, and $\sum_l\varepsilon_l=E$. \phantomsection\label{n:Z}Let $Z=\sum\abs z^2$ and $Z'=\sum({\rm Re}\,z)^2$ over the three element sets of indices. Each such set occurs six times in $\sum_lt_l$, which is therefore $6Z$. Summing over the common vertex of two edges and using \eqref{eq:row},
+\[
+\sum q=\tfrac12\sum_j\Bigl(\gamma^2(1-\gamma)^2-\sum_{i\ne j}\abs{P_{ij}}^4\Bigr)=\tfrac12\bigl(n\gamma^2(1-\gamma)^2-E\bigr).
+\]
+In $\sum q_1{\rm Re}\,z$ we collect the terms of one edge $kl$. They are
+\[
+\abs{P_{kl}}^2\,{\rm Re}\Bigl(P_{kl}\sum_{j\ne k,l}P_{lj}P_{jk}\Bigr),\qquad\hbox{and}\qquad\sum_{j\ne k,l}P_{lj}P_{jk}=(1-2\gamma)P_{lk}
+\]
+because $P^2=P$. Hence $\sum q_1{\rm Re}\,z=(1-2\gamma)E/2$. Putting the four parts together,
+\begin{align*}
+\E\tr(PD)^6={}&a^2b^2\gamma^5n+an\gamma^2w^2+a^2(2w+a\gamma^2)E+6a^3Z\\
+&{}+a^2b^2\bigl(4n\gamma^5(1-\gamma)+13\gamma^2E+S\bigr)\\
+&{}+a^3\bigl(n\gamma^4(1-\gamma)^2+\gamma(2-5\gamma)E+12Z'+6Z\bigr).
+\end{align*}
+The terms proportional to $n$, divided by $d=n\gamma$, are $\mu_6$. The coefficient of $E$ is $a^2\gamma(6a(1-\gamma)+15b^2\gamma)$. What remains is $a^2b^2S+12a^3(Z+Z')$.
+
+It remains to express $Z$ and $Z'$. The matrices $H-\gamma^2I$ and $Q-\gamma^2I$ have zero diagonal, so
+\[
+\tr(H-\gamma^2I)^3=6Z,\qquad\tr(Q-\gamma^2I)^3=6\sum{\rm Re}\,z^2=12Z'-6Z .
+\]
+Hence $12(Z+Z')=3\tr(H-\gamma^2I)^3+\tr(Q-\gamma^2I)^3$. Since $\tr H=\tr Q=n\gamma^2$ and $\tr H^2=\tr Q^2=n\gamma^4+E$, expanding the cubes gives
+\[
+12(Z+Z')=3\tr H^3+\tr Q^3-12\gamma^2E-4n\gamma^6,
+\]
+and \eqref{eq:six} follows. That the terms free of the frame are the MANOVA moments can be seen without a computation: for random Fourier frames with $d/n\to\gamma$ the largest off-diagonal entry of $P$ tends to $0$ almost surely, so $E/d$, $S/d$ and $(Z+Z')/d$ tend to $0$, while the left side of \eqref{eq:six} tends to the MANOVA moment \cite[Theorem~3.1]{Far11}. As the terms in question are polynomials in $p$ and $\gamma$, this identifies them. The same applies to \eqref{eq:four} and \eqref{eq:five}. \qed
+
+Figure~\ref{fig:parts} shows the four parts of \eqref{eq:chaos} for one frame.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xlabel={$p$},ylabel={$10^3\times$ contribution},xmin=0,xmax=1,ymin=0,legend style={at={(0.5,1.04)},anchor=south},legend columns=-1]
+\addplot[thick,dashed] coordinates {\chaosA};
+\addplot[thick] coordinates {\chaosB};
+\addplot[thick,dotted] coordinates {\chaosC};
+\addplot[thick,dashdotted] coordinates {\chaosD};
+\legend{$\abs S=0$,$\abs S=1$,$\abs S=2$,$\abs S=3$}
+\end{axis}
+\end{tikzpicture}
+\caption{The parts $a^{\abs S}\sum\nrm{C_S}^2/d$ of $\frac1d\E\tr(Y-p)^6$ by the size of $S$, for the equiangular tight frame of $16$ vectors in $\C^6$ with complex entries used in Theorem~\ref{thm:two}.}
+\label{fig:parts}
+\end{figure}
+
+For comparison, Figure~\ref{fig:orders} shows how far the moments of orders four to six of one frame lie from those of the MANOVA law. Orders two and three agree exactly.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xlabel={$p$},ylabel={$10^3\times$ excess over $\mu_r$},xmin=0,xmax=1,legend pos=north east]
+\addplot[thick,mark=*,mark size=1pt] coordinates {\ordD};
+\addplot[thick,dashed,mark=square*,mark size=1pt] coordinates {\ordE};
+\addplot[thick,dotted,mark=triangle*,mark size=1.3pt] coordinates {\ordF};
+\legend{$r=4$,$r=5$,$r=6$}
+\end{axis}
+\end{tikzpicture}
+\caption{$\frac1d\E\tr(Y-p)^r-\mu_r$ for the real equiangular tight frame of $16$ vectors in $\C^6$, computed as a sum over all $2^{16}$ subsets. The excess of order five changes sign at $p=\frac12$, as \eqref{eq:five} says.}
+\label{fig:orders}
+\end{figure}
+
+\section{The sharp bound}\label{sec:bound}
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+The matrix $H$ is the entrywise product of $P$ and its complex conjugate $\bar P$ and $Q$ is that of $P$ with itself, so both are positive semidefinite \cite[Theorem~7.5.3]{HJ13}. By \eqref{eq:row} the constant vector is an eigenvector of $H$ with eigenvalue $\gamma$. On its orthogonal complement the eigenvalues $\lambda_i$ of $H$ satisfy $\sum\lambda_i=n\gamma^2-\gamma=\gamma(d-1)$ and $\sum\lambda_i^2=d\gamma^3+E-\gamma^2$. The eigenvalues $\kappa_i$ of $Q$ satisfy $\sum\kappa_i=d\gamma$ and $\sum\kappa_i^2=d\gamma^3+E$. For nonnegative numbers the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:cs}
+\Bigl(\sum\lambda_i^2\Bigr)^2\le\sum\lambda_i\sum\lambda_i^3,
+\end{equation}
+with equality exactly when all nonzero $\lambda_i$ are equal. Applying it to the $\lambda_i$ and to the $\kappa_i$, and using $S\ge E^{3/2}/\sqrt{n(n-1)}$ (H\"older), we find that the square bracket in \eqref{eq:six} is at least $\Phi(E)$.
+
+The function $\Phi$ is convex on $[0,\infty)$ and $E\ge E_*$. So \eqref{eq:sharp} follows once $\Phi'(E_*)>0$. In $\Phi'$ the terms with $b^2$ are nonnegative. The coefficient of $a$ in $\Phi'(E_*)$ is computed with $E_*=d\gamma^2(1-\gamma)^2/(d-\gamma)$ and equals $\gamma\,h(\gamma)$, where
+\begin{equation}\label{eq:h}
+h(\gamma)=6-10\gamma-\frac{6(1-\gamma)}{d-1}+\frac{(1-\gamma)^2}{d-\gamma}\Bigl(\frac{6d}{d-1}+2\Bigr).
+\end{equation}
+Here $0<\gamma\le\frac12$. For $d\ge4$ the first three terms decrease in $\gamma$ and equal $1-3/(d-1)\ge0$ at $\gamma=\frac12$, and the last term is positive. For $d=2$ we have $h=-4\gamma+14(1-\gamma)^2/(2-\gamma)$ and for $d=3$ we have $h=3-7\gamma+11(1-\gamma)^2/(3-\gamma)$; both decrease in $\gamma$, and their values at $\frac12$ are $\frac13$ and $\frac35$. So $h>0$ (Figure~\ref{fig:h}).
+
+Equality in \eqref{eq:sharp} forces $E=E_*$, since $a>0$. Then the frame is equiangular, $H=(\gamma^2-\beta)I+\beta J$ with $\beta=\gamma(1-\gamma)/(n-1)$ and $J$ the all ones matrix, so that \eqref{eq:cs} is an equality for $H$ and $S$ takes its least value. What is left is equality in \eqref{eq:cs} for $Q$.
+
+For $\E\tr Y^6$ we expand $Y=(Y-p)+p$. By \eqref{eq:four}--\eqref{eq:six} the result is $M_6$ plus $a^2/d$ times the square bracket of \eqref{eq:six} with the coefficient $\gamma(6a-18a\gamma+15b^2\gamma)$ of $E$ replaced by that coefficient plus $15p(p+2b\gamma)$. The number $p+2b\gamma=p(1-4\gamma)+2\gamma$ is linear in $p$, equal to $2\gamma$ at $p=0$ and to $1-2\gamma\ge0$ at $p=1$. So the same argument applies.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xlabel={$\gamma=d/n$},ylabel={$h(\gamma)$},xmin=0,xmax=0.8,legend pos=north east,extra x ticks={0.5},extra x tick style={grid=major},extra x tick labels={}]
+\addplot[thick] coordinates {\derA};
+\addplot[thick,dashed] coordinates {\derB};
+\addplot[thick,dotted] coordinates {\derC};
+\addplot[thick,dashdotted] coordinates {\derD};
+\addplot[thin,black,domain=0:0.8] {0};
+\legend{$d=2$,$d=3$,$d=4$,$d=10$}
+\end{axis}
+\end{tikzpicture}
+\caption{The function $h$ of \eqref{eq:h}, whose positivity on $(0,\frac12]$ makes the bound increase with $E$. It is negative for some larger $\gamma$, which is one reason the proof stops at $\gamma=\frac12$.}
+\label{fig:h}
+\end{figure}
+
+\section{Frames that attain the bound, and frames that do not}\label{sec:attain}
+\begin{proof}[Proof of Theorem~\ref{thm:attain}]
+(1) An equiangular tight frame with $n=d^2$ is a complex projective $2$-design \cite{RBSC04}: $\sum_k(v_kv_k^*)^{\otimes2}$ is a multiple of the projection onto the symmetric tensors. So the $v_k\otimes v_k$ are a tight frame for their span, and $n\ge2d$.
+
+(2) \phantomsection\label{n:K}Let $K$ be a real $n\times n$ matrix with $K^{\sf T}=-K$, zero diagonal, all other entries $\pm1$, and $KK^{\sf T}=(n-1)I$. Then $iK$ is Hermitian with square $(n-1)I$ and trace $0$, so
+\[
+P=\tfrac12I+\frac{iK}{2\sqrt{n-1}}
+\]
+is a projection of rank $n/2$ with diagonal entries $\frac12$. It is the matrix of an equiangular tight frame of $n$ vectors in $\C^{n/2}$ with $\abs{P_{kl}}^2=\beta=1/(4(n-1))$. The off-diagonal entries of $P$ are purely imaginary, so $P_{kl}^2=-\beta$ and
+\[
+Q=\bigl(\tfrac14+\beta\bigr)I-\beta J=\beta\,(nI-J),
+\]
+a multiple of a projection. Paley's construction \cite{Pal33} gives such $K$ for $n=q+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+\phantomsection\label{n:G}For a finite abelian group $\Gamma$ of order $n$ and a difference set $\Delta\subset\Gamma$ with $d$ elements, the vectors $v_\chi=d^{-1/2}(\chi(g))_{g\in\Delta}$, $\chi$ a character, form an equiangular tight frame. Take $\Gamma=\Z_2^4$ with
+\[
+\Delta=\{0000,\,0001,\,0010,\,0100,\,1000,\,1111\}
+\]
+and $\Gamma=\Z_4^2$ with $\Delta=\{00,01,02,10,23,30\}$; in both every nonzero element is a difference exactly twice. Here $n=16$, $d=6$ and $\abs{P_{kl}}=\frac18$. By \eqref{eq:six} and the computation at the end of Section~\ref{sec:six}, two equiangular tight frames of one size differ in their sixth moment only through $Z'=\sum({\rm Re}\,z)^2=\abs z^2\sum\cos^2\theta$, where $\theta$ is the argument of $z$; the difference of the moments is $12a^3$ times the difference of $Z'/d$. For $\Z_2^4$ the frame is real and $\cos^2\theta=1$ on all $560$ triples. For $\Z_4^2$ the arguments are multiples of $\pi/2$ and $\sum\cos^2\theta=304$. So the difference is $12a^3\cdot256\cdot8^{-6}/6=a^3/512$. The two values at $p=\frac12$ were also obtained in exact integer arithmetic over all $2^{16}$ subsets.
+\end{proof}
+
+The same formula shows that among equiangular tight frames of one size the sixth moment increases with $\sum\cos^2\theta$. It is largest for real frames and, when $n=2d$, smallest for the frames of skew conference matrices, whose triple products are all purely imaginary. Figure~\ref{fig:phases} shows the arguments of the triple products for four frames, Figure~\ref{fig:rep} the two difference sets, and Figure~\ref{fig:excess} the resulting moments.
+
+\begin{figure}[H]
+\centering
+\newcommand{\phasecircle}[2]{\begin{tikzpicture}[scale=1.15]
+\draw[gray!60] (0,0) circle (1);
+\draw[gray!60] (-1.25,0)--(1.25,0) (0,-1.25)--(0,1.25);
+\foreach \ang/\sh in #1 {\fill (\ang:1) circle ({0.03+0.17*sqrt(\sh)});}
+\node[font=\footnotesize] at (0,-1.6) {#2};
+\end{tikzpicture}}
+\phasecircle{\phReal}{real, $(6,16)$}\hfill\phasecircle{\phCplx}{complex, $(6,16)$}\hfill
+\phasecircle{\phSkew}{skew, $(4,8)$}\hfill\phasecircle{\phSic}{$n=d^2$, $(3,9)$}
+\caption{Arguments of the products $z=P_{ij}P_{jk}P_{ki}$ over all triples, for the two frames of Theorem~\ref{thm:two}, the frame of a skew conference matrix of order $8$, and a symmetric informationally complete frame of $9$ vectors in $\C^3$. The area of a dot grows with the share of triples. The pairs are $(d,n)$.}
+\label{fig:phases}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=3.5pt,xlabel={elements of $\Gamma$, ordered},ylabel={ways to write it as $x+y$},xmin=0,xmax=17,ymin=0,ymax=7,legend pos=north east]
+\addplot[fill=gray!35] coordinates {\repReal};
+\addplot[fill=black] coordinates {\repCplx};
+\legend{$\Z_2^4$,$\Z_4^2$}
+\end{axis}
+\end{tikzpicture}
+\caption{For each difference set the number of pairs $(x,y)\in\Delta^2$ with a given sum, sorted. These numbers are the eigenvalues of $16\,Q$. The two lists have the same sum of squares, $96$, which reflects $E$, and different sums of cubes, $336$ and $288$, which reflect $\tr Q^3$.}
+\label{fig:rep}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[xlabel={$p$},ylabel={$10^3\times\bigl(\frac1d\E\tr(Y-p)^6-\mu_6\bigr)$},xmin=0,xmax=1,legend style={at={(0.5,1.04)},anchor=south},legend columns=2]
+\addplot[thick] coordinates {\exBound};
+\addplot[thick,dashed] coordinates {\exCplx};
+\addplot[thick,dotted] coordinates {\exReal};
+\addplot[thick,dashdotted] coordinates {\exRand};
+\legend{bound of Theorem~\ref{thm:sharp},complex equiangular,real equiangular,a random tight frame}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{Excess of the sixth moment over $\mu_6$ for $16$ vectors in $\C^6$. Neither equiangular frame reaches the bound; the matrix $Q$ of neither is a multiple of a projection (Figure~\ref{fig:spectra}).}
+\label{fig:excess}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.45\textwidth,height=0.34\textwidth,title={real, $(6,16)$},ymin=0,ymax=7,xlabel={index}]
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {\spReal};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.45\textwidth,height=0.34\textwidth,title={complex, $(6,16)$},ymin=0,ymax=7,xlabel={index}]
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {\spCplx};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[width=0.45\textwidth,height=0.34\textwidth,title={skew, $(4,8)$},ymin=0,ymax=3,xlabel={index}]
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {\spSkew};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.45\textwidth,height=0.34\textwidth,title={$n=d^2$, $(3,9)$},ymin=0,ymax=2,xlabel={index}]
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {\spSic};
+\end{axis}
+\end{tikzpicture}
+\caption{Eigenvalues of $nQ$, largest first. Equality in Theorem~\ref{thm:sharp} asks that the nonzero ones be equal, as in the two lower panels.}
+\label{fig:spectra}
+\end{figure}
+
+\section{Real frames}\label{sec:real}
+For a real frame $Q=H$, and there is a stronger bound.
+
+\begin{thm}\label{thm:real}
+Let $d\ge3$ and $n\ge2d$. For every real unit norm tight frame of $n$ vectors in $\mathbb R^d$ the bound \eqref{eq:sharp} holds with $3\gamma^3$, $3(d\gamma^3+x-\gamma^2)^2/(\gamma(d-1))$ and $(d\gamma^3+x)^2/(d\gamma)$ in $\Phi$ replaced by $4\gamma^3$, $4(d\gamma^3+x-\gamma^2)^2/(\gamma(d-1))$ and $0$. Equality holds exactly for the equiangular tight frames, and when they exist they are the real tight frames which make $\frac1d\E\tr Y^6$ smallest.
+\end{thm}
+
+\begin{proof}
+Now $3\tr H^3+\tr Q^3=4\tr H^3$, and \eqref{eq:cs} on the complement of the constants gives the new $\Phi$. The coefficient of $a$ in $\Phi'(E_*)$ is $\gamma$ times
+\[
+6-10\gamma-\frac{8(1-\gamma)}{d-1}+\frac{8d(1-\gamma)^2}{(d-\gamma)(d-1)} .
+\]
+For $d\ge5$ the first three terms are at least $1-4/(d-1)\ge0$ on $(0,\frac12]$ and the last is positive. For $d=3$ and $d=4$ the expression decreases in $\gamma$ and is positive at $\frac12$. The rest is as before; an equiangular frame gives equality in \eqref{eq:cs} for $H$.
+\end{proof}
+
+So for $d\ge3$ and $n\ge2d$ a real equiangular tight frame has the smallest sixth moment among real tight frames of its size and, by the paragraph after the proof of Theorem~\ref{thm:two}, the largest among equiangular tight frames of that size.
+
+\subsection*{All orders for equiangular frames}
+Now let the real unit norm tight frame be equiangular, with $d<n$. \phantomsection\label{n:R}Then $P=\gamma I+\sqrt\beta\,R$, where $\beta=\gamma(1-\gamma)/(n-1)$ as before and $R$, the Seidel matrix of the frame, is symmetric with zero diagonal and entries $\pm1$ elsewhere. From $P^2=P$,
+\begin{equation}\label{eq:seidel}
+R^2=(n-1)I+\lambda R,\qquad\lambda=\frac{1-2\gamma}{\sqrt\beta}.
+\end{equation}
+\phantomsection\label{n:Lambda}For a multigraph $\Lambda$ let $N(\Lambda)$ be the sum, over all maps $i$ from its vertices to $\{1,\dots,n\}$, of the product of $R_{i(x)i(y)}$ over its edges $xy$. It is $0$ when $\Lambda$ has a loop. Let $\mathsf K_5$ be the complete graph on five vertices.
+
+\begin{lem}\label{lem:graphs}\phantomsection\label{n:fg}
+Let $\Lambda$ have at most eleven edges and all its degrees even. Then $N(\Lambda)=f+g\,N(\mathsf K_5)$, where $f$ and $g$ depend only on $\Lambda$, $n$ and $d$, and $g=0$ if $\Lambda$ has at most nine edges.
+\end{lem}
+
+\begin{proof}
+We use induction on the number of edges and may suppose that there is no loop. If two vertices $x,y$ are joined by two edges, then $R_{kl}^2=1-\delta_{kl}$ gives $N(\Lambda)=N(\Lambda')-N(\Lambda'')$, where $\Lambda'$ is $\Lambda$ without these two edges and $\Lambda''$ is $\Lambda'$ with $x$ and $y$ identified. Otherwise, if a vertex $z$ has degree two, with neighbours $x\ne y$, then summing over $i(z)$ with \eqref{eq:seidel} gives $N(\Lambda)=(n-1)N(\Lambda_1)+\lambda N(\Lambda_2)$, where $\Lambda_1$ is $\Lambda$ with $z$ deleted and $x$, $y$ identified, and $\Lambda_2$ is $\Lambda$ with the path $xzy$ replaced by an edge $xy$. All the new multigraphs have even degrees and fewer edges. If neither case occurs, $\Lambda$ is a simple graph whose degrees are $0$ or at least $4$. Each vertex of degree $0$ gives a factor $n$. If there are other vertices, then there are at least five of them. Six or more would need twelve edges, so there are exactly five, each of degree four, and they form $\mathsf K_5$.
+\end{proof}
+
+\begin{thm}\label{thm:ten}
+Consider the real equiangular tight frames of $n$ vectors in $\mathbb R^d$ with $d<n$.
+\begin{enumerate}
+\item The moments $\frac1d\E\tr Y^r$ with $r\le9$ depend only on $n$, $d$, $r$ and $p$.
+\item For $r=10$ and $r=11$ they equal $f_r+g_r\,N(\mathsf K_5)$, where $f_r$ and $g_r$ depend only on $n$, $d$ and $p$, and $g_{10}=22a^5\beta^5/d$.
+\item There are two such frames of $26$ vectors in $\mathbb R^{13}$ whose tenth moments differ for every $0<p<1$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\phantomsection\label{n:kappa}Let $\Xi$ be the diagonal matrix of the $\xi_k$. Then $\tr Y^r=\tr(P\,\Xi)^r=\sum\prod_{t=1}^rP_{i_ti_{t+1}}\xi_{i_t}$, the sum over $i_1,\dots,i_r$ with $i_{r+1}=i_1$. The expectation of $\prod_t\xi_{i_t}$ is the sum of $\prod_{B\in\sigma}\kappa_{\abs B}$ over the partitions $\sigma$ of $\{1,\dots,r\}$ into blocks $B$ on each of which $i_t$ is constant, where $\kappa_m$ is the $m$-th cumulant of $\xi_1$. Exchange the two sums and write $P_{kl}=\gamma\delta_{kl}+\sqrt\beta\,R_{kl}$. Let $\mathcal A$ be the set of steps $t$ at which the second term is taken. The other steps identify the blocks at their two ends, and what remains is $N(\Lambda)$ for the multigraph $\Lambda$ obtained from the closed walk through the blocks of $\sigma$ by contracting those other steps. It has all degrees even and $\abs{\mathcal A}\le r$ edges, so Lemma~\ref{lem:graphs} gives (1) and the form in (2).
+
+For $r=10$ the number $N(\mathsf K_5)$ can only come from a $\Lambda$ with ten edges, since each step of the lemma lowers the number of edges. So $\mathcal A$ consists of all ten steps, and $\Lambda=\mathsf K_5$ because every other such $\Lambda$ reduces. Then $\sigma$ has five blocks of two elements. There are $22$ such $\sigma$, one for each closed walk through every edge of $\mathsf K_5$ once, counted with its starting point and up to the names of the vertices. As $\kappa_2=a$, this gives $g_{10}$.
+
+For (3) take a Latin square of order five and, on its $25$ cells, the graph in which two cells are adjacent when they share a row, a column or a symbol; add a vertex joined to none. Put $R_{kl}=-1$ for adjacent $k,l$ and $R_{kl}=1$ for all other $k\ne l$. Then $R^2=25I$, so that $\frac12I+\frac1{10}R$ is a projection of rank $13$ with diagonal entries $\frac12$. For the square with entries $i+j$ modulo $5$ one finds $N(\mathsf K_5)=-218400$, and for the square with rows $01234$, $10342$, $23401$, $34120$, $42013$ one finds $-279840$. Both are sums of integers. As $g_{10}>0$ for $0<p<1$, the tenth moments differ; at $p=\frac12$ the difference is $22\cdot61440/(13\cdot4^5\cdot10^{10})\approx1.0\times10^{-8}$.
+\end{proof}
+
+The program \texttt{real\_ten.py} computes the two numbers $N(\mathsf K_5)$ and the count $22$, and checks the differences between the two frames for all $r\le10$ by exact summation over set partitions.
+
+\section{Computations}\label{sec:num}
+All formulas were checked against the sum over all $2^n$ subsets for tight frames with $n\le16$. Figure~\ref{fig:hist} shows where random tight frames fall relative to the bound, and Figure~\ref{fig:descent} what happens when one follows the gradient of \eqref{eq:six} downhill among tight frames.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar interval,xlabel={excess over the bound of Theorem~\ref{thm:sharp}, in percent},ylabel={frames},ymin=0,x tick label as interval=false,xmajorgrids=false,xtick={0,3,6,9,12,15,18}]
+\addplot[fill=gray!35] coordinates {\histNine};
+\end{axis}
+\end{tikzpicture}
+\caption{The sixth moment at $p=\frac12$ of $3000$ random tight frames of $9$ vectors in $\C^3$, relative to the bound. The symmetric informationally complete frame sits at $0$; the smallest random value is three percent above it. The largest fifteen values are off the scale.}
+\label{fig:hist}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[xlabel={step},ylabel={relative distance to the bound},legend style={at={(0.5,1.04)},anchor=south},legend columns=-1,xmin=1]
+\addplot[thick] coordinates {\desA};
+\addplot[thick,dashed] coordinates {\desB};
+\addplot[thick,dotted] coordinates {\desC};
+\legend{$4$ vectors in $\C^2$,$9$ vectors in $\C^3$,$8$ vectors in $\C^4$}
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{Gradient descent of the sixth moment at $p=\frac12$ over tight frames, from random starting frames; the best of four runs. Values below $10^{-14}$ are drawn at $10^{-14}$. All twelve runs end within a relative distance $2\cdot10^{-9}$ of the bound.}
+\label{fig:descent}
+\end{figure}
+
+Figure~\ref{fig:family} shows the two Paley families and the values that symmetric informationally complete frames take where they exist. All excesses over $\mu_6$ decay with the size.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[xlabel={$n$},ylabel={excess of the sixth moment over $\mu_6$},legend style={at={(0.5,1.04)},anchor=south},legend columns=-1]
+\addplot[thick,mark=*,mark size=1pt] coordinates {\famSkew};
+\addplot[thick,dashed,mark=square*,mark size=1pt] coordinates {\famReal};
+\addplot[thick,dotted,mark=triangle*,mark size=1.3pt] coordinates {\famSic};
+\legend{skew Paley ($n=2d$),real Paley ($n=2d$),$n=d^2$}
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{The excess at $p=\frac12$ against the number of vectors. The skew Paley frames attain the bound of Theorem~\ref{thm:sharp}, the real Paley frames that of Theorem~\ref{thm:real}.}
+\label{fig:family}
+\end{figure}
+
+For $\gamma>\frac12$ Theorem~\ref{thm:sharp} says nothing. Figure~\ref{fig:beyond} shows descent for two sizes with $\gamma>\frac12$ where the Naimark complement $I-P$ of an equiangular tight frame is again one. No run went below it.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xlabel={run, sorted by final value},ylabel={(final $-$ equiangular)/equiangular},ymin=-1e-9,ymax=1e-9,xtick={1,...,6},legend style={at={(0.5,1.04)},anchor=south},legend columns=-1]
+\addplot[only marks,mark=*] coordinates {\beyA};
+\addplot[only marks,mark=square*] coordinates {\beyB};
+\legend{$7$ vectors in $\C^4$,$9$ vectors in $\C^6$}
+\end{axis}
+\end{tikzpicture}
+\caption{Six descents each at $p=\frac12$ for two sizes with $\gamma>\frac12$. Every run ends at the value of the equiangular tight frame.}
+\label{fig:beyond}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item Does Theorem~\ref{thm:sharp} hold for $\frac12<\gamma<1$? The identity \eqref{eq:six} and both Cauchy--Schwarz steps hold there. The proof stops because the function $h$ of \eqref{eq:h} is negative for some such $\gamma$, so that the bound no longer increases with $E$. A counterexample would be a tight frame with $E>E_*$ whose sixth moment is below that of an equiangular one; the descents of Figure~\ref{fig:beyond} found none.
+\item Do the bounds of orders five and six hold for all unit norm frames, as those of orders two to four do \cite{HZG18}? Our proof uses $P^2=P$ in the reduction \eqref{eq:red}, in the row sums \eqref{eq:row} and in the sum over triangles, and a frame which is not tight gives no projection.
+\item Which equiangular tight frames have all nonzero eigenvalues of $Q$ equal? The proof of Theorem~\ref{thm:attain} uses a $2$-design property in one case and purely imaginary entries in the other, and neither argument covers a general frame. A classification would settle for which sizes the bound of Theorem~\ref{thm:sharp} is attained.
+\item What is the smallest sixth moment of $16$ vectors in $\C^6$? Neither frame of Theorem~\ref{thm:two} reaches the bound, and we do not know whether any tight frame does. If none does, the step \eqref{eq:cs} for $Q$ loses something which has to be replaced.
+\item Which real equiangular tight frames of a given size make $N(\mathsf K_5)$, and with it the tenth moment, smallest? From order twelve on further graph sums enter, the first being that of the octahedron.
+\item Are there sharp bounds of order seven and higher? For order six the trace is a squared norm and the frame enters only through $E$, $S$, $\tr H^3$ and $\tr Q^3$. For odd orders the trace is not a squared norm, and for order eight products of entries of $P$ along cycles of length four appear, which are not of this form.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainPaper}\cite{MathBrainRepo}, which is developed with Claude (Anthropic) and Codex (OpenAI) agents, and uses the Brain framework~\cite{BrainFramework}.
+
+\section*{Code and data availability}
+{\raggedright The data of the figures are produced by \texttt{figdata.py} with the functions of \texttt{frames.py}; the programs check the identities against the sums over all subsets. The source files, these programs and the compiled paper are at
+\url{https://github.com/yspennstate/sharp-erasure-welch-bounds}. Math Brain, a shared record of claims and proofs, is at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. Math Brain stored the claims and proofs which the agent searched and added to, and the Brain framework coordinated its work with other agents. The erasure Welch bound and the question of the higher orders are due to Haikin, Zamir and Gavish~\cite{HZG18}, and the question about different equiangular tight frames is from~\cite{HGMZ21}. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Far11} B.~Farrell, Limiting empirical singular value distribution of restrictions of discrete Fourier transform matrices, \emph{J. Fourier Anal. Appl.} \textbf{17} (2011), 733--753, \href{https://doi.org/10.1007/s00041-010-9156-z}{doi:10.1007/s00041-010-9156-z}. Theorem numbers refer to \href{https://arxiv.org/abs/1003.1021}{arXiv:1003.1021}.
+\bibitem{Hai18} M.~Haikin, \emph{Analog coding frame-work}, M.Sc. thesis, Tel Aviv University, 2018, \href{https://arxiv.org/abs/1809.07315}{arXiv:1809.07315}.
+\bibitem{HGMZ21} M.~Haikin, M.~Gavish, D.~G. Mixon and R.~Zamir, Asymptotic frame theory for analog coding, \emph{Found. Trends Commun. Inf. Theory} \textbf{18} (2021), 526--645, \href{https://doi.org/10.1561/0100000125}{doi:10.1561/0100000125}, \href{https://arxiv.org/abs/2108.12618}{arXiv:2108.12618}.
+\bibitem{HZ21} M.~Haikin and R.~Zamir, Moments of subsets of general equiangular tight frames, preprint, 2021, \href{https://arxiv.org/abs/2107.00888}{arXiv:2107.00888}.
+\bibitem{HZG18} M.~Haikin, R.~Zamir and M.~Gavish, Frame moments and Welch bound with erasures, in: \emph{2018 IEEE International Symposium on Information Theory (ISIT)}, 2018, \href{https://doi.org/10.1109/ISIT.2018.8437468}{doi:10.1109/ISIT.2018.8437468}, \href{https://arxiv.org/abs/1801.04548}{arXiv:1801.04548}.
+\bibitem{HJ13} R.~A. Horn and C.~R. Johnson, \emph{Matrix analysis}, second edition, Cambridge University Press, 2013.
+\bibitem{MMP21} M.~Magsino, D.~G. Mixon and H.~Parshall, Kesten--McKay law for random subensembles of Paley equiangular tight frames, \emph{Constr. Approx.} \textbf{53} (2021), 381--402, \href{https://doi.org/10.1007/s00365-020-09516-z}{doi:10.1007/s00365-020-09516-z}.
+\bibitem{Pal33} R.~E.~A.~C. Paley, On orthogonal matrices, \emph{J. Math. and Phys.} \textbf{12} (1933), 311--320, \href{https://doi.org/10.1002/sapm1933121311}{doi:10.1002/sapm1933121311}.
+\bibitem{RBSC04} J.~M. Renes, R.~Blume-Kohout, A.~J. Scott and C.~M. Caves, Symmetric informationally complete quantum measurements, \emph{J. Math. Phys.} \textbf{45} (2004), 2171--2180, \href{https://doi.org/10.1063/1.1737053}{doi:10.1063/1.1737053}.
+\bibitem{Wel74} L.~R. Welch, Lower bounds on the maximum cross correlation of signals, \emph{IEEE Trans. Inform. Theory} \textbf{20} (1974), 397--399, \href{https://doi.org/10.1109/TIT.1974.1055219}{doi:10.1109/TIT.1974.1055219}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\needspace{16\baselineskip}
+\section*{Table of notation}\label{app:notation}
+The third column says where a symbol is introduced, with a link to the sentence, and the last one the sections that use it.
+\begin{small}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}}
+\toprule
+symbol & meaning & defined & used in section\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$v_k$, $d$, $n$, $\gamma$ & unit norm tight frame of $n$ vectors in $\C^d$; $d/n$ & \S\ref{sec:intro}, p.~\pageref{n:v} & \ref{sec:intro} -- \ref{sec:open}\\
+$p$, $\xi_k$, $Y$ & probability of keeping a vector; the indicators; $\gamma$ times the frame operator of the kept vectors & \S\ref{sec:intro}, p.~\pageref{n:p} & \ref{sec:intro} -- \ref{sec:open}\\
+$\tr$, $\E$, $\mathbb P$ & trace, expectation and probability & \S\ref{sec:intro}, p.~\pageref{n:p} & \ref{sec:intro} -- \ref{sec:open}\\
+$a$, $b$, $s$ & the shorthands $p(1-p)$, $1-2p$ and $p(1-\gamma)+\gamma(1-p)$ & \S\ref{sec:intro}, p.~\pageref{n:a} & \ref{sec:intro} -- \ref{sec:real}\\
+$\mu_r$, $M_r$ & moments of the MANOVA law about $p$ and about $0$ & \S\ref{sec:intro}, p.~\pageref{n:mu} & \ref{sec:intro}, \ref{sec:low}, \ref{sec:six}, \ref{sec:bound}, \ref{sec:num}\\
+$P$, $P_{kl}$ & the projection with entries $\gamma v_k^*v_l$ & \S\ref{sec:intro}, p.~\pageref{n:P} & \ref{sec:intro} -- \ref{sec:open}\\
+$E$, $S$, $H$, $Q$, $E_*$ & sums of fourth and sixth powers of $\abs{P_{kl}}$; entrywise $\abs{P}^2$ and $P^2$; least value of $E$ & \S\ref{sec:intro}, p.~\pageref{n:E} & \ref{sec:intro} -- \ref{sec:open}\\
+$\eta_k$, $D$, $V$, $c_j$ & $\xi_k-p$; their diagonal matrix; the synthesis matrix; moments of $\eta_k$ & \S\ref{sec:low}, p.~\pageref{n:D} & \ref{sec:low}, \ref{sec:six}\\
+$u_k$, $U_k$, $M$, $T_{ijk}$ & $Pe_k$, $u_ku_k^*$, $PDP$, the terms of $M^3$ & \S\ref{sec:six}, p.~\pageref{n:u} & \ref{sec:six}\\
+$\eta_S$, $C_S$ & product of $\eta_k$ over $S$; its coefficient in $M^3$ & \S\ref{sec:six}, p.~\pageref{n:C} & \ref{sec:six}\\
+$B_l$, $\varepsilon_l$, $t_l$, $c$, $w$ & quantities in the coefficient of $\eta_l$ & \S\ref{sec:six}, p.~\pageref{n:B} & \ref{sec:six}\\
+$z$, $q$, $q_1$, $\theta$ & triple product of entries of $P$; its companions; the argument of $z$ & \S\ref{sec:six}, p.~\pageref{n:z} & \ref{sec:six}, \ref{sec:attain}\\
+$Z$, $Z'$ & sums of $\abs z^2$ and $({\rm Re}\,z)^2$ over triples & \S\ref{sec:six}, p.~\pageref{n:Z} & \ref{sec:six}, \ref{sec:attain}\\
+$\Phi$, $h$, $\beta$ & the bound as a function of $E$; the quantity in \eqref{eq:h}; $\abs{P_{kl}}^2$ for an equiangular frame & \S\ref{sec:intro}, p.~\pageref{n:Phi} & \ref{sec:intro}, \ref{sec:bound} -- \ref{sec:real}\\
+$K$ & skew conference matrix & \S\ref{sec:attain}, p.~\pageref{n:K} & \ref{sec:attain}\\
+$\Gamma$, $\Delta$ & finite abelian group; difference set in it & \S\ref{sec:attain}, p.~\pageref{n:G} & \ref{sec:attain}\\
+$R$, $R_{kl}$, $\lambda$ & Seidel matrix of a real equiangular frame; $(1-2\gamma)/\sqrt\beta$ & \S\ref{sec:real}, p.~\pageref{n:R} & \ref{sec:real}\\
+$\Lambda$, $\Lambda'$, $\Lambda''$, $\Lambda_1$, $\Lambda_2$, $N(\Lambda)$, $\mathsf K_5$ & multigraph and those made from it; the sum of products of entries of $R$ over its edges; the complete graph on five vertices & \S\ref{sec:real}, p.~\pageref{n:Lambda} & \ref{sec:real}, \ref{sec:open}\\
+$\Xi$, $\kappa_m$, $\sigma$, $\mathcal A$, $i_t$, $\delta_{kl}$ & diagonal matrix of the $\xi_k$; cumulants of $\xi_1$; a set partition; a set of steps; the indices of a closed walk; Kronecker's delta & \S\ref{sec:real}, p.~\pageref{n:kappa} & \ref{sec:real}\\
+$f$, $g$, $f_r$, $g_r$ & coefficients of a graph sum and of the moment of order $r$ in terms of $N(\mathsf K_5)$ & \S\ref{sec:real}, p.~\pageref{n:fg} & \ref{sec:real}\\
+\end{longtable}
+\end{small}
+\end{document}

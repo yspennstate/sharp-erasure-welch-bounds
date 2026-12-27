@@ -1,0 +1,29 @@
+Z2^4 values of the sum over 560 triples of cos^2 of the phase: [560.0]
+   cos2 sum 560.0
+     p=0.3  sixth moment about p 0.002814851074  formula 0.002814851074  MANOVA 0.002462110291
+     p=0.5  sixth moment about p 0.002845764160  formula 0.002845764160  MANOVA 0.002497673035
+     p=0.8  sixth moment about p 0.002321210938  formula 0.002321210937  MANOVA 0.002038710937
+Z4xZ2xZ2 values of the sum over 560 triples of cos^2 of the phase: [304.0, 560.0]
+   cos2 sum 304.0
+     p=0.3  sixth moment about p 0.002796763184  formula 0.002796763184  MANOVA 0.002462110291
+     p=0.5  sixth moment about p 0.002815246582  formula 0.002815246582  MANOVA 0.002497673035
+     p=0.8  sixth moment about p 0.002313210938  formula 0.002313210937  MANOVA 0.002038710937
+   cos2 sum 560.0
+     p=0.3  sixth moment about p 0.002814851074  formula 0.002814851074  MANOVA 0.002462110291
+     p=0.5  sixth moment about p 0.002845764160  formula 0.002845764160  MANOVA 0.002497673035
+     p=0.8  sixth moment about p 0.002321210938  formula 0.002321210937  MANOVA 0.002038710937
+Z4xZ4 values of the sum over 560 triples of cos^2 of the phase: [304.0, 560.0]
+   cos2 sum 304.0
+     p=0.3  sixth moment about p 0.002796763184  formula 0.002796763184  MANOVA 0.002462110291
+     p=0.5  sixth moment about p 0.002815246582  formula 0.002815246582  MANOVA 0.002497673035
+     p=0.8  sixth moment about p 0.002313210938  formula 0.002313210937  MANOVA 0.002038710937
+   cos2 sum 560.0
+     p=0.3  sixth moment about p 0.002814851074  formula 0.002814851074  MANOVA 0.002462110291
+     p=0.5  sixth moment about p 0.002845764160  formula 0.002845764160  MANOVA 0.002497673035
+     p=0.8  sixth moment about p 0.002321210938  formula 0.002321210937  MANOVA 0.002038710937
+Z8xZ2 values of the sum over 560 triples of cos^2 of the phase: [304.0]
+   cos2 sum 304.0
+     p=0.3  sixth moment about p 0.002796763184  formula 0.002796763184  MANOVA 0.002462110291
+     p=0.5  sixth moment about p 0.002815246582  formula 0.002815246582  MANOVA 0.002497673035
+     p=0.8  sixth moment about p 0.002313210938  formula 0.002313210937  MANOVA 0.002038710937
+Z16 values of the sum over 560 triples of cos^2 of the phase: []
